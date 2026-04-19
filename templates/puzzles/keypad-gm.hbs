@@ -1,0 +1,22 @@
+<div class="pf-form">
+  <label>
+    <span>{{localize "PUZZLE_FORGE.keypad.code"}}</span>
+    <input type="text" inputmode="numeric" pattern="[0-9]*" data-field="config.code" value="{{config.code}}" maxlength="16" />
+    <small>{{localize "PUZZLE_FORGE.keypad.codeHint"}}</small>
+  </label>
+
+  <label>
+    <span>{{localize "PUZZLE_FORGE.keypad.digitCount"}}</span>
+    <input type="number" min="3" max="10" step="1" data-field="config.digitCount" value="{{config.digitCount}}" />
+  </label>
+
+  <label>
+    <span>{{localize "PUZZLE_FORGE.keypad.hint"}}</span>
+    <input type="text" data-field="config.hint" value="{{config.hint}}" />
+  </label>
+
+  <label class="pf-inline">
+    <input type="checkbox" data-field="config.showMismatchFeedback" {{#if config.showMismatchFeedback}}checked{{/if}} />
+    <span>{{localize "PUZZLE_FORGE.keypad.showMismatchFeedback"}}</span>
+  </label>
+</div>

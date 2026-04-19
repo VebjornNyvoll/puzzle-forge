@@ -1,0 +1,21 @@
+<div class="pf-keypad">
+  <p class="pf-keypad-prompt">{{localize "PUZZLE_FORGE.keypad.enterPrompt"}}</p>
+  {{#if playerContext.hint}}<p class="pf-hint"><em>{{playerContext.hint}}</em></p>{{/if}}
+  <input type="text" name="code" class="pf-keypad-display" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="{{playerContext.digitCount}}" {{#if terminal}}disabled{{/if}} />
+  {{#unless terminal}}
+    <div class="pf-keypad-grid">
+      <button type="button" data-action="keypadDigit" data-digit="1">1</button>
+      <button type="button" data-action="keypadDigit" data-digit="2">2</button>
+      <button type="button" data-action="keypadDigit" data-digit="3">3</button>
+      <button type="button" data-action="keypadDigit" data-digit="4">4</button>
+      <button type="button" data-action="keypadDigit" data-digit="5">5</button>
+      <button type="button" data-action="keypadDigit" data-digit="6">6</button>
+      <button type="button" data-action="keypadDigit" data-digit="7">7</button>
+      <button type="button" data-action="keypadDigit" data-digit="8">8</button>
+      <button type="button" data-action="keypadDigit" data-digit="9">9</button>
+      <button type="button" data-action="keypadClear">C</button>
+      <button type="button" data-action="keypadDigit" data-digit="0">0</button>
+      <button type="button" data-action="keypadBack">⌫</button>
+    </div>
+  {{/unless}}
+</div>

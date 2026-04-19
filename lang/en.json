@@ -1,0 +1,147 @@
+{
+  "PUZZLE_FORGE": {
+    "moduleTitle": "Puzzle Forge",
+    "common": {
+      "ok": "OK",
+      "save": "Save",
+      "cancel": "Cancel",
+      "deploy": "Deploy",
+      "pick": "Pick…",
+      "remove": "Remove",
+      "tolerance": "Typo tolerance",
+      "toleranceHint": "Edit distance allowed when matching answers. 0 = exact match."
+    },
+    "settings": {
+      "defaultCollaborative": {
+        "name": "Default to collaborative solving",
+        "hint": "If on, new puzzles default to a single shared solve state across all invited players. If off (recommended), each player gets their own attempt count and solve state."
+      },
+      "debug": {
+        "name": "Debug logging",
+        "hint": "Log extra diagnostics to the browser console. Client-only."
+      }
+    },
+    "sceneControls": {
+      "openForge": "Open Puzzle Forge"
+    },
+    "forge": {
+      "title": "Puzzle Forge",
+      "typePicker": "Puzzle type",
+      "name": "Name",
+      "maxAttempts": "Max attempts (0 = unlimited)",
+      "collaborative": "Collaborative (shared solve state)",
+      "difficulty": "Difficulty",
+      "randomize": "Randomize",
+      "livePreview": "Live preview",
+      "hints": "Hints",
+      "hintLabel": "Label (e.g. Hint 1)",
+      "hintText": "Hint text",
+      "addHint": "Add hint",
+      "outcomeMacros": "Outcome macros",
+      "onSolve": "On solve",
+      "onFail": "On fail",
+      "pickMacro": "Choose a macro",
+      "pickMacroHint": "The macro is executed with scope.puzzleForge = { instance, userId, attempt }.",
+      "pickPlayers": "Choose players",
+      "generators": "Generators",
+      "save": "Save",
+      "saved": "Saved.",
+      "deployAll": "Deploy to all players",
+      "deployPlayers": "Deploy to specific…",
+      "deployToken": "Deploy to selected token owners",
+      "deployChatOnly": "Post chat card only",
+      "deployed": "Deployed.",
+      "pickATypeFirst": "Pick a puzzle type to start."
+    },
+    "solver": {
+      "title": "Puzzle",
+      "submit": "Submit",
+      "attemptsLeft": "Attempts left",
+      "hints": "Hints"
+    },
+    "solveMode": {
+      "perPlayer": "Per-player",
+      "collaborative": "Collaborative"
+    },
+    "difficulty": {
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard"
+    },
+    "dock": {
+      "title": "Puzzle monitor",
+      "participants": "Participants",
+      "player": "Player",
+      "attempts": "Attempts",
+      "hints": "Hints",
+      "status": "Status",
+      "lastAttempt": "Last attempt",
+      "grantHint": "Grant next hint",
+      "grantHintAll": "Grant hint to all",
+      "forceSolve": "Force solve",
+      "forceSolveUser": "Force solve for this player",
+      "abort": "Abort puzzle",
+      "abortConfirm": "Abort this puzzle for everyone? Players will be notified and no further attempts will be accepted.",
+      "maxAttempts": "Max",
+      "terminal": "Resolved",
+      "reopenForge": "Reopen in Forge",
+      "noParticipantsYet": "No participants yet. Deploy from the Forge to invite players."
+    },
+    "deploy": {
+      "noTargets": "No eligible recipients.",
+      "noActivePlayers": "No active non-GM players connected."
+    },
+    "chat": {
+      "deployedMessage": "You have a new puzzle to solve.",
+      "openSolver": "Open Puzzle",
+      "solvedMessage": "solved the puzzle!",
+      "failedMessage": "failed the puzzle."
+    },
+    "outcome": {
+      "solved": "Solved!",
+      "failed": "Failed.",
+      "aborted": "Aborted by the GM."
+    },
+    "credentials": {
+      "gmOnly": "Only the GM can manage Puzzle Forge credentials.",
+      "promptTitle": "API credential — {provider}",
+      "promptBody": "Enter the credential for the {provider} generator. It is stored on this browser only and never synced.",
+      "storageNote": "Stored as a CLIENT-scope setting. Not shared with the world database or other players."
+    },
+    "cipher": {
+      "plaintext": "Plaintext (the answer)",
+      "plaintextHint": "What the player types to solve. Case and punctuation are ignored.",
+      "mode": "Cipher mode",
+      "shift": "Caesar shift (1-25)",
+      "keyAlphabet": "Substitution key (26 unique letters)",
+      "keyAlphabetHint": "Each letter of the alphabet mapped to a unique letter. Leave blank and press Randomize to generate one.",
+      "hint": "Hint for players",
+      "decryptPrompt": "Decrypt the text below:",
+      "yourAnswer": "Your answer"
+    },
+    "keypad": {
+      "code": "Combination",
+      "codeHint": "Digits only. Between 3 and 10.",
+      "digitCount": "Digit count",
+      "hint": "Hint for players",
+      "showMismatchFeedback": "Tell player how many digits are in the right place",
+      "enterPrompt": "Enter the combination:"
+    },
+    "riddle": {
+      "prompt": "Riddle prompt",
+      "answers": "Accepted answers",
+      "answersPlaceholder": "one per line, or comma-separated",
+      "answersHint": "Any match (case and punctuation ignored) counts as solved.",
+      "tolerance": "Typo tolerance",
+      "hint": "Hint",
+      "yourAnswer": "Your answer"
+    },
+    "errors": {
+      "notFound": "That puzzle no longer exists.",
+      "unknownType": "The puzzle type is not installed on this client. Make sure the providing module is active.",
+      "notConfigured": "This puzzle has no accepted answers configured.",
+      "timeout": "Timed out waiting for the GM to validate the attempt.",
+      "alreadyResolved": "This puzzle is already resolved."
+    }
+  }
+}

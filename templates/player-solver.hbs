@@ -1,0 +1,44 @@
+{{#if error}}
+  <p class="pf-error">{{localize (concat "PUZZLE_FORGE.errors." error)}}</p>
+{{else}}
+  <header class="pf-solver-head">
+    <h2>{{title}}</h2>
+    <div class="pf-meta">
+      <span class="pf-chip">{{type.label}}</span>
+      {{#if (ne attemptsLeft null)}}<span class="pf-chip">{{localize "PUZZLE_FORGE.solver.attemptsLeft"}}: {{attemptsLeft}}</span>{{/if}}
+    </div>
+  </header>
+
+  {{#if visibleHints.length}}
+    <aside class="pf-hints-panel">
+      <h4>{{localize "PUZZLE_FORGE.solver.hints"}}</h4>
+      <ol>{{#each visibleHints}}<li><strong>{{label}}:</strong> {{text}}</li>{{/each}}</ol>
+    </aside>
+  {{/if}}
+
+  <div class="pf-solver-body">
+    {{{bodyHtml}}}
+  </div>
+
+  {{#if terminal}}
+    <div class="pf-terminal">
+      {{#if state.solved}}
+        <p class="pf-success">{{localize "PUZZLE_FORGE.outcome.solved"}}</p>
+      {{else if state.failed}}
+        <p class="pf-error">{{localize "PUZZLE_FORGE.outcome.failed"}}</p>
+      {{else if instance.abortedAt}}
+        <p class="pf-error">{{localize "PUZZLE_FORGE.outcome.aborted"}}</p>
+      {{/if}}
+    </div>
+  {{else}}
+    {{#if lastFeedback}}
+      <div class="pf-feedback"><em>{{lastFeedback}}</em></div>
+    {{/if}}
+    <div class="pf-solver-actions">
+      <button type="button" data-action="submit" {{#if submitting}}disabled{{/if}}>
+        {{#if submitting}}<i class="fas fa-spinner fa-spin"></i>{{else}}<i class="fas fa-check"></i>{{/if}}
+        {{localize "PUZZLE_FORGE.solver.submit"}}
+      </button>
+    </div>
+  {{/if}}
+{{/if}}

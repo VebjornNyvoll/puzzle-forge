@@ -1,0 +1,10 @@
+<div class="pf-riddle">
+  <p class="pf-riddle-prompt">{{playerContext.prompt}}</p>
+  {{#if playerContext.hint}}<p class="pf-hint"><em>{{playerContext.hint}}</em></p>{{/if}}
+  {{#unless terminal}}
+    <label>
+      <span>{{localize "PUZZLE_FORGE.riddle.yourAnswer"}}</span>
+      <input type="text" name="answer" autocomplete="off" />
+    </label>
+  {{/unless}}
+</div>

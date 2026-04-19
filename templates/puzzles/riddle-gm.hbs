@@ -1,0 +1,24 @@
+<div class="pf-form">
+  <label>
+    <span>{{localize "PUZZLE_FORGE.riddle.prompt"}}</span>
+    <textarea data-field="config.prompt" rows="3">{{config.prompt}}</textarea>
+  </label>
+
+  <label>
+    <span>{{localize "PUZZLE_FORGE.riddle.answers"}}</span>
+    <textarea data-field="config.answers" rows="3" placeholder="{{localize "PUZZLE_FORGE.riddle.answersPlaceholder"}}">{{#if config.answers}}{{#each config.answers}}{{this}}
+{{/each}}{{/if}}</textarea>
+    <small>{{localize "PUZZLE_FORGE.riddle.answersHint"}}</small>
+  </label>
+
+  <label>
+    <span>{{localize "PUZZLE_FORGE.common.tolerance"}}</span>
+    <input type="number" min="0" max="5" step="1" data-field="config.tolerance" value="{{config.tolerance}}" />
+    <small>{{localize "PUZZLE_FORGE.common.toleranceHint"}}</small>
+  </label>
+
+  <label>
+    <span>{{localize "PUZZLE_FORGE.riddle.hint"}}</span>
+    <input type="text" data-field="config.hint" value="{{config.hint}}" />
+  </label>
+</div>

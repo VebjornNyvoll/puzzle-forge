@@ -1,0 +1,13 @@
+<div class="puzzle-forge-chat-card {{#if solved}}pf-solved{{else}}pf-failed{{/if}}">
+  <header>
+    <i class="fas {{#if solved}}fa-check-circle{{else}}fa-times-circle{{/if}}"></i>
+    <strong>{{instance.name}}</strong>
+  </header>
+  <p>
+    {{#if solved}}
+      {{userName}} — {{localize "PUZZLE_FORGE.chat.solvedMessage"}}
+    {{else}}
+      {{userName}} — {{localize "PUZZLE_FORGE.chat.failedMessage"}}
+    {{/if}}
+  </p>
+</div>

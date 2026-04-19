@@ -1,0 +1,11 @@
+<div class="pf-cipher-player">
+  <p class="pf-cipher-prompt">{{localize "PUZZLE_FORGE.cipher.decryptPrompt"}}</p>
+  <pre class="pf-cipher-text">{{playerContext.ciphertext}}</pre>
+  {{#if playerContext.hint}}<p class="pf-hint"><em>{{playerContext.hint}}</em></p>{{/if}}
+  {{#unless terminal}}
+    <label>
+      <span>{{localize "PUZZLE_FORGE.cipher.yourAnswer"}}</span>
+      <input type="text" name="answer" autocomplete="off" />
+    </label>
+  {{/unless}}
+</div>

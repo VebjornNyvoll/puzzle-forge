@@ -1,0 +1,199 @@
+/* Puzzle Forge — default styling.
+ *
+ * All colours/fonts come from CSS custom properties scoped to the root
+ * ".puzzle-forge" class, so skin modules can override just these variables
+ * without having to rewrite the layout.
+ */
+
+.puzzle-forge {
+  --pf-bg: #14171d;
+  --pf-bg-alt: #1c2129;
+  --pf-text: #e8eaf0;
+  --pf-muted: #8b93a6;
+  --pf-accent: #6dd3ff;
+  --pf-accent-dim: #3a83a4;
+  --pf-border: #2b3240;
+  --pf-error: #ff6b7a;
+  --pf-success: #70e0a2;
+  --pf-warning: #f5c062;
+  --pf-font: var(--font-sans, "Signika", sans-serif);
+
+  color: var(--pf-text);
+  font-family: var(--pf-font);
+  background: var(--pf-bg);
+}
+
+.puzzle-forge h2, .puzzle-forge h3, .puzzle-forge h4 {
+  color: var(--pf-text);
+  border: none;
+  margin: 0 0 0.4em;
+}
+
+.puzzle-forge input,
+.puzzle-forge textarea,
+.puzzle-forge select {
+  background: var(--pf-bg-alt);
+  color: var(--pf-text);
+  border: 1px solid var(--pf-border);
+  border-radius: 3px;
+  padding: 4px 6px;
+  font-family: inherit;
+}
+
+.puzzle-forge input:focus,
+.puzzle-forge textarea:focus,
+.puzzle-forge select:focus {
+  outline: none;
+  border-color: var(--pf-accent);
+  box-shadow: 0 0 0 2px var(--pf-accent-dim);
+}
+
+.puzzle-forge button {
+  background: var(--pf-bg-alt);
+  color: var(--pf-text);
+  border: 1px solid var(--pf-border);
+  border-radius: 3px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.puzzle-forge button:hover { border-color: var(--pf-accent); }
+.puzzle-forge button:disabled { opacity: 0.5; cursor: not-allowed; }
+.puzzle-forge button.pf-primary { background: var(--pf-accent-dim); border-color: var(--pf-accent); }
+.puzzle-forge button.pf-danger { color: var(--pf-error); border-color: var(--pf-error); }
+.puzzle-forge button.pf-mini { padding: 2px 6px; font-size: 0.85em; }
+
+.puzzle-forge label {
+  display: block;
+  margin: 6px 0;
+}
+.puzzle-forge label > span { display: block; font-size: 0.85em; color: var(--pf-muted); margin-bottom: 2px; }
+.puzzle-forge label.pf-inline { display: flex; align-items: center; gap: 6px; }
+.puzzle-forge label.pf-inline > span { display: inline; margin: 0; }
+.puzzle-forge label small { display: block; color: var(--pf-muted); font-size: 0.75em; margin-top: 2px; }
+
+.puzzle-forge .pf-chip {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 0 4px 0 0;
+  background: var(--pf-bg-alt);
+  border: 1px solid var(--pf-border);
+  border-radius: 999px;
+  font-size: 0.75em;
+  color: var(--pf-muted);
+}
+
+.puzzle-forge .pf-error { color: var(--pf-error); }
+.puzzle-forge .pf-success { color: var(--pf-success); font-weight: bold; }
+.puzzle-forge .pf-hint { color: var(--pf-warning); }
+.puzzle-forge .pf-spacer { flex: 1; }
+
+/* ── GM Forge layout ─────────────────────────────────────────────────── */
+.puzzle-forge-gm .pf-forge-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 12px;
+  height: 100%;
+}
+.puzzle-forge-gm .pf-forge-sidebar { grid-column: 1; grid-row: 1 / span 2; overflow-y: auto; padding-right: 4px; }
+.puzzle-forge-gm .pf-forge-form { grid-column: 2; grid-row: 1; overflow-y: auto; }
+.puzzle-forge-gm .pf-forge-preview { grid-column: 3; grid-row: 1; overflow-y: auto; border-left: 1px dashed var(--pf-border); padding-left: 10px; }
+.puzzle-forge-gm .pf-forge-footer { grid-column: 2 / span 2; grid-row: 2; display: flex; align-items: center; gap: 6px; padding-top: 6px; border-top: 1px solid var(--pf-border); }
+
+.puzzle-forge-gm .pf-type-list { list-style: none; padding: 0; margin: 0; }
+.puzzle-forge-gm .pf-type-btn { width: 100%; text-align: left; padding: 6px 8px; margin: 2px 0; }
+.puzzle-forge-gm .pf-type-btn.selected { background: var(--pf-accent-dim); border-color: var(--pf-accent); }
+
+.puzzle-forge-gm .pf-form-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+
+.puzzle-forge-gm .pf-generators { margin: 8px 0; padding: 6px; border: 1px dashed var(--pf-border); border-radius: 3px; }
+.puzzle-forge-gm .pf-generators button { margin-left: 6px; }
+
+.puzzle-forge-gm .pf-hints { list-style: none; padding: 0; margin: 6px 0; }
+.puzzle-forge-gm .pf-hints li { display: grid; grid-template-columns: 1fr auto; gap: 4px; margin-bottom: 6px; align-items: start; }
+.puzzle-forge-gm .pf-hints li textarea { grid-column: 1; }
+.puzzle-forge-gm .pf-hints li input { grid-column: 1; }
+.puzzle-forge-gm .pf-hints li button { grid-column: 2; grid-row: 1 / span 2; }
+
+.puzzle-forge-gm .pf-macro-row { display: flex; gap: 6px; align-items: center; margin: 4px 0; }
+.puzzle-forge-gm .pf-macro-row em { flex: 1; color: var(--pf-muted); }
+
+/* ── Player solver ───────────────────────────────────────────────────── */
+.puzzle-forge-solver { padding: 12px; }
+.puzzle-forge-solver .pf-solver-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.puzzle-forge-solver .pf-hints-panel { background: var(--pf-bg-alt); padding: 8px; border-radius: 3px; margin-bottom: 10px; border-left: 3px solid var(--pf-warning); }
+.puzzle-forge-solver .pf-hints-panel h4 { margin-top: 0; }
+.puzzle-forge-solver .pf-feedback { margin: 8px 0; color: var(--pf-warning); }
+.puzzle-forge-solver .pf-solver-actions { margin-top: 12px; text-align: right; }
+.puzzle-forge-solver .pf-terminal { text-align: center; padding: 10px; }
+
+/* Cipher */
+.pf-cipher-text {
+  font-family: var(--font-mono, monospace);
+  font-size: 1.1em;
+  padding: 8px;
+  background: var(--pf-bg-alt);
+  border-radius: 3px;
+  border: 1px solid var(--pf-border);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Keypad */
+.pf-keypad-display {
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 1.5em;
+  letter-spacing: 0.3em;
+  margin-bottom: 10px;
+}
+.pf-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.pf-keypad-grid button {
+  font-size: 1.2em;
+  padding: 10px;
+}
+
+/* Riddle */
+.pf-riddle-prompt {
+  font-size: 1.1em;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+/* ── GM Dock ─────────────────────────────────────────────────────────── */
+.puzzle-forge-dock .pf-dock-head { margin-bottom: 8px; }
+.puzzle-forge-dock .pf-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.puzzle-forge-dock .pf-table th, .puzzle-forge-dock .pf-table td { padding: 4px 6px; border-bottom: 1px solid var(--pf-border); text-align: left; }
+.puzzle-forge-dock .pf-subrow td { padding-top: 0; border-bottom: 1px solid var(--pf-border); color: var(--pf-muted); font-size: 0.85em; }
+.puzzle-forge-dock .pf-ok { color: var(--pf-success); }
+.puzzle-forge-dock .pf-err { color: var(--pf-error); }
+.puzzle-forge-dock .pf-pending { color: var(--pf-muted); }
+.puzzle-forge-dock .pf-dock-footer { display: flex; gap: 6px; align-items: center; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--pf-border); }
+.puzzle-forge-dock .pf-terminal-chip { color: var(--pf-warning); border-color: var(--pf-warning); }
+
+/* ── Chat card ───────────────────────────────────────────────────────── */
+.puzzle-forge-chat-card {
+  padding: 8px;
+  border: 1px solid var(--color-border-dark, #444);
+  border-radius: 4px;
+  background: rgba(0,0,0,0.1);
+}
+.puzzle-forge-chat-card header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.puzzle-forge-chat-card button {
+  margin-top: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.puzzle-forge-chat-card.pf-solved { border-left: 3px solid #70e0a2; }
+.puzzle-forge-chat-card.pf-failed { border-left: 3px solid #ff6b7a; }

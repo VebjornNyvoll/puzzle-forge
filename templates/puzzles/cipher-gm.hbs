@@ -1,0 +1,42 @@
+<div class="pf-form">
+  <label>
+    <span>{{localize "PUZZLE_FORGE.cipher.plaintext"}}</span>
+    <input type="text" data-field="config.plaintext" value="{{config.plaintext}}" />
+    <small>{{localize "PUZZLE_FORGE.cipher.plaintextHint"}}</small>
+  </label>
+
+  <label>
+    <span>{{localize "PUZZLE_FORGE.cipher.mode"}}</span>
+    <select data-field="config.mode">
+      <option value="caesar" {{#if (eq config.mode "caesar")}}selected{{/if}}>Caesar</option>
+      <option value="atbash" {{#if (eq config.mode "atbash")}}selected{{/if}}>Atbash</option>
+      <option value="substitution" {{#if (eq config.mode "substitution")}}selected{{/if}}>Substitution</option>
+    </select>
+  </label>
+
+  {{#if (eq config.mode "caesar")}}
+    <label>
+      <span>{{localize "PUZZLE_FORGE.cipher.shift"}}</span>
+      <input type="number" min="1" max="25" step="1" data-field="config.shift" value="{{config.shift}}" />
+    </label>
+  {{/if}}
+
+  {{#if (eq config.mode "substitution")}}
+    <label>
+      <span>{{localize "PUZZLE_FORGE.cipher.keyAlphabet"}}</span>
+      <input type="text" maxlength="26" data-field="config.keyAlphabet" value="{{config.keyAlphabet}}" />
+      <small>{{localize "PUZZLE_FORGE.cipher.keyAlphabetHint"}}</small>
+    </label>
+  {{/if}}
+
+  <label>
+    <span>{{localize "PUZZLE_FORGE.cipher.hint"}}</span>
+    <input type="text" data-field="config.hint" value="{{config.hint}}" />
+  </label>
+
+  <label>
+    <span>{{localize "PUZZLE_FORGE.common.tolerance"}}</span>
+    <input type="number" min="0" max="5" step="1" data-field="config.tolerance" value="{{config.tolerance}}" />
+    <small>{{localize "PUZZLE_FORGE.common.toleranceHint"}}</small>
+  </label>
+</div>

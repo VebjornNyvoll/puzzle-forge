@@ -1,0 +1,107 @@
+<div class="pf-forge-grid">
+  <aside class="pf-forge-sidebar">
+    <h3>{{localize "PUZZLE_FORGE.forge.typePicker"}}</h3>
+    <ul class="pf-type-list">
+      {{#each types}}
+        <li>
+          <button type="button" class="pf-type-btn {{#if selected}}selected{{/if}}" data-action="pickType" data-type-id="{{id}}">
+            <i class="fas fa-puzzle-piece"></i> {{label}}
+          </button>
+        </li>
+      {{/each}}
+    </ul>
+
+    <hr />
+    <label>
+      <span>{{localize "PUZZLE_FORGE.forge.name"}}</span>
+      <input type="text" data-field="name" value="{{name}}" />
+    </label>
+    <label>
+      <span>{{localize "PUZZLE_FORGE.forge.maxAttempts"}}</span>
+      <input type="number" min="0" step="1" data-field="maxAttempts" value="{{maxAttempts}}" />
+    </label>
+    <label class="pf-inline">
+      <input type="checkbox" data-action="toggleCollab" {{#if collaborative}}checked{{/if}} />
+      <span>{{localize "PUZZLE_FORGE.forge.collaborative"}}</span>
+    </label>
+    <label>
+      <span>{{localize "PUZZLE_FORGE.forge.difficulty"}}</span>
+      <select data-field="difficulty">
+        <option value="easy" {{#if (eq difficulty "easy")}}selected{{/if}}>{{localize "PUZZLE_FORGE.difficulty.easy"}}</option>
+        <option value="normal" {{#if (eq difficulty "normal")}}selected{{/if}}>{{localize "PUZZLE_FORGE.difficulty.normal"}}</option>
+        <option value="hard" {{#if (eq difficulty "hard")}}selected{{/if}}>{{localize "PUZZLE_FORGE.difficulty.hard"}}</option>
+      </select>
+    </label>
+
+    <hr />
+    <h4>{{localize "PUZZLE_FORGE.forge.hints"}}</h4>
+    <ol class="pf-hints">
+      {{#each hints}}
+        <li>
+          <input type="text" data-field="hint.{{@index}}.label" placeholder="{{localize "PUZZLE_FORGE.forge.hintLabel"}}" value="{{label}}" />
+          <textarea data-field="hint.{{@index}}.text" rows="2" placeholder="{{localize "PUZZLE_FORGE.forge.hintText"}}">{{text}}</textarea>
+          <button type="button" class="pf-mini" data-action="removeHint" data-index="{{@index}}" title="{{localize "PUZZLE_FORGE.common.remove"}}">×</button>
+        </li>
+      {{/each}}
+    </ol>
+    <button type="button" data-action="addHint">+ {{localize "PUZZLE_FORGE.forge.addHint"}}</button>
+
+    <hr />
+    <h4>{{localize "PUZZLE_FORGE.forge.outcomeMacros"}}</h4>
+    <div class="pf-macro-row">
+      <span>{{localize "PUZZLE_FORGE.forge.onSolve"}}:</span>
+      <em>{{#if onSolveMacroName}}{{onSolveMacroName}}{{else}}—{{/if}}</em>
+      <button type="button" data-action="pickOnSolve">{{localize "PUZZLE_FORGE.common.pick"}}</button>
+    </div>
+    <div class="pf-macro-row">
+      <span>{{localize "PUZZLE_FORGE.forge.onFail"}}:</span>
+      <em>{{#if onFailMacroName}}{{onFailMacroName}}{{else}}—{{/if}}</em>
+      <button type="button" data-action="pickOnFail">{{localize "PUZZLE_FORGE.common.pick"}}</button>
+    </div>
+  </aside>
+
+  <section class="pf-forge-form">
+    {{#if selectedType}}
+      <div class="pf-form-head">
+        <h3>{{selectedType.label}}</h3>
+        <button type="button" data-action="randomize" {{#if pendingGeneration}}disabled{{/if}}>
+          <i class="fas {{#if pendingGeneration}}fa-spinner fa-spin{{else}}fa-dice{{/if}}"></i>
+          {{localize "PUZZLE_FORGE.forge.randomize"}}
+        </button>
+      </div>
+
+      {{#if generators.length}}
+        <div class="pf-generators">
+          <strong>{{localize "PUZZLE_FORGE.forge.generators"}}:</strong>
+          {{#each generators}}
+            <button type="button" data-action="runGenerator" data-generator-id="{{id}}" title="{{estimatedCost}}">
+              <i class="fas fa-magic"></i> {{label}}{{#if estimatedCost}} <em>({{estimatedCost}})</em>{{/if}}
+            </button>
+          {{/each}}
+        </div>
+      {{/if}}
+
+      <div class="pf-form-body">
+        {{{formHtml}}}
+      </div>
+    {{else}}
+      <p><em>{{localize "PUZZLE_FORGE.forge.pickATypeFirst"}}</em></p>
+    {{/if}}
+  </section>
+
+  <section class="pf-forge-preview">
+    <h3>{{localize "PUZZLE_FORGE.forge.livePreview"}}</h3>
+    <div class="pf-preview-pane">
+      {{{previewHtml}}}
+    </div>
+  </section>
+
+  <footer class="pf-forge-footer">
+    <button type="button" data-action="saveConfig">{{localize "PUZZLE_FORGE.forge.save"}}</button>
+    <span class="pf-spacer"></span>
+    <button type="button" data-action="deployChatOnly">{{localize "PUZZLE_FORGE.forge.deployChatOnly"}}</button>
+    <button type="button" data-action="deployToken">{{localize "PUZZLE_FORGE.forge.deployToken"}}</button>
+    <button type="button" data-action="deployPlayers">{{localize "PUZZLE_FORGE.forge.deployPlayers"}}</button>
+    <button type="button" class="pf-primary" data-action="deployAll">{{localize "PUZZLE_FORGE.forge.deployAll"}}</button>
+  </footer>
+</div>

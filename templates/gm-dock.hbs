@@ -1,0 +1,65 @@
+{{#if instance}}
+  <header class="pf-dock-head">
+    <h3>{{instance.name}}</h3>
+    <div class="pf-meta">
+      <span class="pf-chip">{{instance.typeId}}</span>
+      <span class="pf-chip">{{#if collaborative}}{{localize "PUZZLE_FORGE.solveMode.collaborative"}}{{else}}{{localize "PUZZLE_FORGE.solveMode.perPlayer"}}{{/if}}</span>
+      {{#if instance.maxAttempts}}<span class="pf-chip">{{localize "PUZZLE_FORGE.dock.maxAttempts"}}: {{instance.maxAttempts}}</span>{{/if}}
+      {{#if terminal}}<span class="pf-chip pf-terminal-chip">{{localize "PUZZLE_FORGE.dock.terminal"}}</span>{{/if}}
+    </div>
+  </header>
+
+  <section class="pf-dock-participants">
+    <h4>{{localize "PUZZLE_FORGE.dock.participants"}} ({{participantRows.length}})</h4>
+    {{#if participantRows.length}}
+      <table class="pf-table">
+        <thead>
+          <tr>
+            <th>{{localize "PUZZLE_FORGE.dock.player"}}</th>
+            <th>{{localize "PUZZLE_FORGE.dock.attempts"}}</th>
+            <th>{{localize "PUZZLE_FORGE.dock.hints"}}</th>
+            <th>{{localize "PUZZLE_FORGE.dock.status"}}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each participantRows}}
+            <tr>
+              <td>{{name}}</td>
+              <td>{{attempts}}</td>
+              <td>{{hintsRevealed}}/{{../totalHints}}</td>
+              <td>
+                {{#if solved}}<span class="pf-ok">✓</span>
+                {{else if failed}}<span class="pf-err">✗</span>
+                {{else}}<span class="pf-pending">…</span>{{/if}}
+              </td>
+              <td>
+                {{#unless ../collaborative}}
+                  <button type="button" class="pf-mini" data-action="grantHint" data-user-id="{{userId}}" title="{{localize "PUZZLE_FORGE.dock.grantHint"}}">💡</button>
+                  <button type="button" class="pf-mini" data-action="forceSolveUser" data-user-id="{{userId}}" title="{{localize "PUZZLE_FORGE.dock.forceSolveUser"}}">🗝</button>
+                {{/unless}}
+              </td>
+            </tr>
+            {{#if lastAttempt}}
+              <tr class="pf-subrow">
+                <td colspan="5"><em>{{localize "PUZZLE_FORGE.dock.lastAttempt"}}:</em> {{lastAttempt.attempt}}{{#if lastAttempt.feedback}} — {{lastAttempt.feedback}}{{/if}}</td>
+              </tr>
+            {{/if}}
+          {{/each}}
+        </tbody>
+      </table>
+    {{else}}
+      <p><em>{{localize "PUZZLE_FORGE.dock.noParticipantsYet"}}</em></p>
+    {{/if}}
+  </section>
+
+  <footer class="pf-dock-footer">
+    <button type="button" data-action="reopenForge">{{localize "PUZZLE_FORGE.dock.reopenForge"}}</button>
+    <span class="pf-spacer"></span>
+    <button type="button" data-action="grantHintAll">💡 {{localize "PUZZLE_FORGE.dock.grantHintAll"}}</button>
+    <button type="button" data-action="forceSolve">🗝 {{localize "PUZZLE_FORGE.dock.forceSolve"}}</button>
+    <button type="button" class="pf-danger" data-action="abort">✖ {{localize "PUZZLE_FORGE.dock.abort"}}</button>
+  </footer>
+{{else}}
+  <p class="pf-error">{{localize "PUZZLE_FORGE.errors.notFound"}}</p>
+{{/if}}
